@@ -18,7 +18,7 @@ CXL PoC is available in qemu, and linux kernel. There is also a tool automating 
 
 ## Demo
 
-Go to linux-cxl and `make cxl_defconfig`. That build Linux kernel config enabling the CXL. Then go to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH`. You shoud see:
+Go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH`. You shoud see:
 ```
 root@localhost:~# cxl list -M      
 [                                  
