@@ -1,9 +1,9 @@
-Inspired by slides from Ben Widawsky [1].  
+Inspired by slides from Ben Widawsky \[1\].
 
-CXL PoC is available in qemu, and linux kernel. There is also a tool automating building the CXL and running on qemu. Let us try it on. Excerpt from the slides [1]
+CXL PoC is available in qemu, and linux kernel. There is also a tool automating building the CXL and running on qemu. Let us try it on. An excerpt from the slides \[1\]:
 
 > - Communications
->   - #cxl on OFTC 
+>   - #cxl on OFTC
 >   - linux-cxl@vger.kernel.org
 > - Drivers
 >   - https://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git/
@@ -14,4 +14,4 @@ CXL PoC is available in qemu, and linux kernel. There is also a tool automating 
 >   - https://github.com/pmem/ndctl/tree/cxl-2.0v3
 >   - https://gitlab.com/bwidawsk-cxl/cxl_rs
 
-[1] [cxl slides](pdfs/LPC-CXL.pdf)
+\[1\] [cxl slides](pdfs/LPC-CXL.pdf)
