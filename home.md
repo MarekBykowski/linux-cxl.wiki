@@ -38,3 +38,4 @@ root@localhost:~# cxl list -M
 ## References
 
 [1] [cxl slides](pdfs/LPC-CXL.pdf)
+[2] libnvdimm - kernel / libndctl - userspace helper library
