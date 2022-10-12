@@ -18,7 +18,7 @@ CXL PoC is available in qemu, and linux kernel. There is also a tool automating 
 
 ## Demo
 
-Go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH`. You shoud see:
+Go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH` [2]. You shoud see:
 ```
 root@localhost:~# cxl list -M      
 [                                  
@@ -42,4 +42,5 @@ root@localhost:~# cxl list -M
 ## References
 
 [1] [cxl slides](pdfs/LPC-CXL.pdf)  
-[2] libnvdimm - kernel / libndctl - userspace helper library  
+[2] cxl is part of https://docs.pmem.io/ndctl-user-guide/
+[3] libnvdimm - kernel / libndctl - userspace helper library  
