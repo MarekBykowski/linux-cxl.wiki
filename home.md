@@ -42,5 +42,5 @@ root@localhost:~# cxl list -M
 ## References
 
 [1] [cxl slides](pdfs/LPC-CXL.pdf)  
-[2] cxl is part of https://docs.pmem.io/ndctl-user-guide/
+[2] cxl is part of https://docs.pmem.io/ndctl-user-guide/  
 [3] libnvdimm - kernel / libndctl - userspace helper library  
