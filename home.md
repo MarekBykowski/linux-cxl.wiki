@@ -35,6 +35,10 @@ root@localhost:~# cxl list -M
 ]                                  
 ```
 
+## Details
+
+[[SW responsibilites]]  
+
 ## References
 
 [1] [cxl slides](pdfs/LPC-CXL.pdf)  
