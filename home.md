@@ -16,7 +16,7 @@ CXL PoC is available in qemu, and linux kernel. There is also a tool automating 
 >   - https://github.com/pmem/ndctl/tree/cxl-2.0v3
 >   - https://gitlab.com/bwidawsk-cxl/cxl_rs
 
-**Note**, branches cxl_6 for linux-cxl and run_qemu and are our modifcations for it to get working.
+**Note**, branches cxl_6 for linux-cxl and run_qemu are our modifcations to bring it all up and running.
 
 ## Demo
 
