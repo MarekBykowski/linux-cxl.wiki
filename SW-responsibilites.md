@@ -1,0 +1,1 @@
+[[pdfs/cxl_sw_responsibilites.png|align=center]]  
