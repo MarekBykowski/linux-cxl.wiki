@@ -8,13 +8,15 @@ CXL PoC is available in qemu, and linux kernel. There is also a tool automating 
 >   - #cxl on OFTC
 >   - linux-cxl@vger.kernel.org
 > - Drivers
->   - https://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git/
+>   - https://gitlab.shared.pub.tds.tieto.com/ARMCompDev/linux-cxl.git, branch: cxl_6
 > - QEMU
 >   - https://gitlab.com/bwidawsk/qemu
->   - https://github.com/pmem/run_qemu
+>   - https://gitlab.shared.pub.tds.tieto.com/ARMCompDev/run_qemu.git, branch cxl_6
 > - Userspace
 >   - https://github.com/pmem/ndctl/tree/cxl-2.0v3
 >   - https://gitlab.com/bwidawsk-cxl/cxl_rs
+
+**Note**, branches cxl_6 for linux-cxl and run_qemu and are our modifcations for it to get working.
 
 ## Demo
 
