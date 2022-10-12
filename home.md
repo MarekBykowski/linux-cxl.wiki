@@ -1,6 +1,6 @@
 ## Intro
 
-Inspired by slides from Ben Widawsky \[1\].
+Heavily inspired from slides by Ben Widawsky \[1\].
 
 CXL PoC is available in qemu, and linux kernel. There is also a tool automating building the CXL and running on qemu. Let us try it on. An excerpt from the slides \[1\]:
 
