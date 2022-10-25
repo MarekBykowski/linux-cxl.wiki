@@ -43,7 +43,8 @@ root@localhost:~# cxl list -M
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
-For illustration purposes the figure below presents a sample port topology which doesn't reflect with what qemu emulates. It is just to illustrate.
+For illustration purposes the figure below presents a sample port topology which doesn't reflect what qemu emulates. It is just to illustrate. From the decoders hierarchy the leftmost Device receives 1KB ranges starting with HPAs 16 TB, 16
+TB+8KB, 16 TB+16KB, …, 20 TB-8KB
 
 [[pdfs/hdm1.png|align=center]]
 
