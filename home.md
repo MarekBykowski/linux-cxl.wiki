@@ -41,7 +41,7 @@ root@localhost:~# cxl list -M
 
 ## CXL port topology
 
-The purpose of it is to have a HDM (Host-Device-Memory) decoders topology that allow the consecutive memory of the Host to be mapped to different CXL devices at a uniform interval. To illustrate it see the Figure below. The system is to decode the HPA (Host-Processor-Address) ranging 16 to 20TB. With the decododers below the leftmost CXL Device receives 1KB ranges starting with HPAs 16TB, 16TB+8KB, 16TB+16KB, …, 20TB-8KB
+The purpose of it is to have a HDM (Host-Device-Memory) decoders topology that allow the consecutive memory of the Host to be mapped to different CXL devices at a uniform interval. To illustrate it see the Figure below. The system is to decode the HPA (Host-Processor-Address) ranging 16 to 20TB. With the decododers, as shown below, below the leftmost CXL Device receives 1KB ranges starting with HPAs 16TB, 16TB+8KB, 16TB+16KB, …, 20TB-8KB
 
 [[pdfs/hdm1.png|align=center]]
 
