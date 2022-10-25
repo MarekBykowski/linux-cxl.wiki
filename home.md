@@ -8,7 +8,7 @@ cxl linux kernel: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/linux-cxl.git`
 qemu: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/qemu.git`, branch `master`  
 run_qemu: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/run_qemu.git`, branch: `cxl_6`
 
-**Note**, branches `cxl_6` for cxl linux kernel and run_qemu are our modifcations to bring it all up and running. To date we haven't made any changes to qemu, so that you should stay on master branch.
+Note, branches `cxl_6` for cxl linux kernel and run_qemu are our modifcations to bring it all up and running. To date we haven't made any changes to qemu, so that you should stay on master branch.
 
 ## Demo
 
