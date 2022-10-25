@@ -38,6 +38,106 @@ root@localhost:~# cxl list -M
   }                                  
 ]                                                                     
 ```
+CXL port topology:
+```
+root@localhost:~# tree /sys/bus/cxl/devices/root0                                                    
+/sys/bus/cxl/devices/root0                                                                           
+├── devtype                                                                                          
+├── dport191 -> ../../../LNXSYSTM:00/LNXSYBUS:00/ACPI0016:00                                         
+├── dport53 -> ../../../LNXSYSTM:00/LNXSYBUS:00/ACPI0016:01                                          
+├── modalias                                                                                         
+├── port1                                                                                            
+│   ├── decoder1.0                                                                                   
+│   │   ├── devtype                                                                                  
+│   │   ├── interleave_granularity                                                                   
+│   │   ├── interleave_ways                                                                          
+│   │   ├── locked                                                                                   
+│   │   ├── modalias                                                                                 
+│   │   ├── region                                                                                   
+│   │   ├── size                                                                                     
+│   │   ├── start                                                                                    
+│   │   ├── subsystem -> ../../../../../../bus/cxl                                                   
+│   │   ├── target_list                                                                              
+│   │   ├── target_type                                                                              
+│   │   └── uevent                                                                                   
+│   ├── devtype                                                                                      
+│   ├── dport0 -> ../../../../pci0000:bf/0000:bf:00.0                                                
+│   ├── dport1 -> ../../../../pci0000:bf/0000:bf:01.0                                                
+│   ├── driver -> ../../../../../bus/cxl/drivers/cxl_port                                            
+│   ├── endpoint3                                                                                    
+│   │   ├── decoder3.0                                                                               
+│   │   │   ├── devtype                                                                              
+│   │   │   ├── dpa_resource                                                                         
+│   │   │   ├── dpa_size                                                                             
+│   │   │   ├── interleave_granularity                                                               
+│   │   │   ├── interleave_ways                                                                      
+│   │   │   ├── locked                                                                               
+│   │   │   ├── modalias                                                                             
+│   │   │   ├── mode                                                                                 
+│   │   │   ├── region                                                                               
+│   │   │   ├── size                                                                                 
+│   │   │   ├── start                                                                                
+│   │   │   ├── subsystem -> ../../../../../../../bus/cxl                                            
+│   │   │   ├── target_type                                                                          
+│   │   │   └── uevent                                                                               
+│   │   ├── devtype                                                                                  
+│   │   ├── driver -> ../../../../../../bus/cxl/drivers/cxl_port                                     
+│   │   ├── modalias                                                                                 
+│   │   ├── subsystem -> ../../../../../../bus/cxl                                                   
+│   │   ├── uevent                                                                                   
+│   │   └── uport -> ../../../../../pci0000:bf/0000:bf:01.0/0000:c1:00.0/mem0                        
+│   ├── endpoint4                                                                                    
+│   │   ├── decoder4.0                                                                               
+│   │   │   ├── devtype                                                                              
+│   │   │   ├── dpa_resource                                                                         
+│   │   │   ├── dpa_size                                                                             
+│   │   │   ├── interleave_granularity                                                               
+│   │   │   ├── interleave_ways                                                                      
+│   │   │   ├── locked                                                                               
+│   │   │   ├── modalias                                                                             
+│   │   │   ├── mode                                                                                 
+│   │   │   ├── region                                                                               
+│   │   │   ├── size                                                                                 
+│   │   │   ├── start                                                                                
+│   │   │   ├── subsystem -> ../../../../../../../bus/cxl                                            
+│   │   │   ├── target_type                                                                          
+│   │   │   └── uevent                                                                               
+│   │   ├── devtype                                                                                  
+│   │   ├── driver -> ../../../../../../bus/cxl/drivers/cxl_port                                     
+│   │   ├── modalias                                                                                 
+│   │   ├── subsystem -> ../../../../../../bus/cxl                                                   
+│   │   ├── uevent                                                                                   
+│   │   └── uport -> ../../../../../pci0000:bf/0000:bf:00.0/0000:c0:00.0/mem1                        
+│   ├── modalias                                                                                     
+│   ├── subsystem -> ../../../../../bus/cxl                                                          
+│   ├── uevent                                                                                       
+│   └── uport -> ../../../../LNXSYSTM:00/LNXSYBUS:00/ACPI0016:00                                     
+├── port2                                                                                            
+│   ├── decoder2.0                                                                                   
+│   │   ├── devtype                                                                                  
+│   │   ├── interleave_granularity                                                                   
+│   │   ├── interleave_ways                                                                          
+│   │   ├── locked                                                                                   
+│   │   ├── modalias                                                                                 
+│   │   ├── region                                                                                   
+│   │   ├── size                                                                                     
+│   │   ├── start                                                                                    
+│   │   ├── subsystem -> ../../../../../../bus/cxl                                                   
+│   │   ├── target_list                                                                              
+│   │   ├── target_type                                                                              
+│   │   └── uevent                                                                                   
+│   ├── devtype                                                                                      
+│   ├── dport0 -> ../../../../pci0000:35/0000:35:00.0                                                
+│   ├── dport1 -> ../../../../pci0000:35/0000:35:01.0                                                
+│   ├── driver -> ../../../../../bus/cxl/drivers/cxl_port                                            
+│   ├── modalias                                                                                     
+│   ├── subsystem -> ../../../../../bus/cxl                                                          
+│   ├── uevent                                                                                       
+│   └── uport -> ../../../../LNXSYSTM:00/LNXSYBUS:00/ACPI0016:01                                     
+├── subsystem -> ../../../../bus/cxl                                                                 
+├── uevent                                                                                           
+└── uport -> ../../ACPI0017:00 
+```
 
 ## Details
 
