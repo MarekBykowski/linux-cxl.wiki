@@ -38,7 +38,8 @@ root@localhost:~# cxl list -M
   }                                  
 ]                                                                     
 ```
-CXL port topology:
+
+## CXL port topology
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
