@@ -43,7 +43,7 @@ root@localhost:~# cxl list -M
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
-As per the tree topology printed for qemu:  
+As per the tree topology printed for qemu from the Linux console down the read:  
 - platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implements a cxl_port device (in short port) `root0`
   - `root0`: uport is ACPI0017, dports are ACPI0016:00 and ACPI0016:01
 - CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement each port `port1` and `port2` respectively
