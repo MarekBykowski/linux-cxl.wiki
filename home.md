@@ -39,8 +39,9 @@ root@localhost:~# cxl list -M
 ]                                                                     
 ```
 CXL port topology:
-- platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implements cxl port device (in short port) root0
-- CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement port each, port1, and port2
+- platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implementing cxl port device (in short port) root0
+  - root0  
+- CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implementing port each, port1, and port2
 - endpoint, endpoint 3 and endpoint 4 connected to uport ACPI0016:00
 - _note_, for a reason it misses endpoint 1 and 2 that should connect to ACPI0016:01
 - 
