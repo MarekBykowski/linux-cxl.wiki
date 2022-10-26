@@ -43,19 +43,19 @@ root@localhost:~# cxl list -M
 
 ## CXL port topology
 
-The purpose of it is to have a HDM (Host-Device-Memory) decoders topology that allow the consecutive memory of the Host to be mapped to different CXL devices at a uniform interval. To illustrate it see the Figure below. The system is to decode the HPA (Host-Processor-Address) ranging 16 to 20TB. With the decododers, as shown below, below the leftmost CXL Device receives 1KB ranges starting with HPAs 16TB, 16TB+8KB, 16TB+16KB, …, 20TB-8KB
+The purpose of it is to have a HDM (Host-Device-Memory) decoders set that allows the consecutive memory of the Host to be mapped to different CXL devices at a uniform interval. To illustrate it see the Figure below. The system is to decode the HPA (Host-Processor-Address) ranging from 16 to 20TB. With the decoders set up as shown below the leftmost CXL Device receives 1KB ranges starting with HPAs 16TB, 16TB+8KB, 16TB+16KB, …, 20TB-8KB
 
 [[pdfs/hdm1.png|align=center]]
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
-As per the tree topology printed for qemu from the Linux console down the read:  
+As-per topology prtinted out down the read the roles of the devices are:  
 - platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implements a cxl_port device (in short port) `root0`
   - `root0`: uport is ACPI0017, dports are ACPI0016:00 and ACPI0016:01
-- CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement each port `port1` and `port2` respectively
-  - port1: uport is ACPI0016:00, dports are 0000:bf:00.0 and 0000:bf:01.0
-  - port2: uport is ACPI0016:01, sports are 0000:35:00.0 and 0000:35:01.0
-- cxl_mem devices, mem3 and and mem4 implemens each port `endpoint3` and and `endpoint4`
+- CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement each `port1` and `port2` respectively
+  - port1: uport is ACPI0016:00, dports are 0000:bf:00.0 and 0000:bf:01.0 respectively
+  - port2: uport is ACPI0016:01, dports are 0000:35:00.0 and 0000:35:01.0 respectively
+- cxl_mem devices, mem3 and and mem4 implemen each `endpoint3` and and `endpoint4`
   - endpoint3: uport is mem3, there is no dport, we reached the bottom
 - _note_, for a reason it misses endpoints 1 and 2 that should uport to ACPI0016:01
 ```
