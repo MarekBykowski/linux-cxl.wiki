@@ -206,11 +206,41 @@ root@localhost:~# tree /sys/bus/cxl/devices/root0                     
 └── uport -> ../../ACPI0017:00 
 ```
 
-## Details
+# Debugs
+
+My lousy debugs in a go to understand what is going around is
+```
+root@localhost:~# dmesg |grep mb:
+[    1.161213] mb: cxl_core_init() from do_one_initcall+0x3f/0x1e0()
+[    1.161408] mb: cxl_acpi_probe() <- platform_probe(): pdev->name ACPI0017:00/dev->init_name  populated frm qemu
+[    1.161419] mb: devm_cxl_add_port() <- cxl_acpi_probe(): host device ACPI0017:00: add cxl port device root0:  (root port)
+[    1.161662] mb: cxl_acpi_probe() <- platform_probe(): devices on acpi's bus LNXSYSTM:00 LNXSYBUS:00 PNP0A08:00 device:00 PNP0303:00 PNP0F13:00 PNP0400:00 PNP0501:00 PNP0B00:00 device:01 PNP0A06:00 PNP0A06:01 PNP0A06:02 PNP0A06:03 QEMU
+0002:00 device:02 device:03 device:04 device:05 device:06 PNP0C01:00 PNP0C0F:00 PNP0C0F:01 PNP0C0F:02 PNP0C0F:03 PNP0C0F:04 PNP0C0F:05 PNP0C0F:06 PNP0C0F:07 PNP0C0F:08 PNP0C0F:09 PNP0C0F:0a PNP0C0F:0b PNP0C0F:0c PNP0C0F:0d PNP0C0F:0e PNP
+0C0F:0f PNP0103:00 ACPI0010:00 LNXCPU:00 LNXCPU:01 LNXCPU:02 LNXCPU:03 LNXCPU:04 LNXCPU:05 LNXCPU:06 LNXCPU:07 PNP0A06:04 PNP0C80:00 PNP0C80:01 PNP0C80:02 PNP0C80:03 ACPI0016:00 ACPI0016:01 ACPI0017:00 ACPI0012:00 device:07 device:08 dev
+ice:09 device:0a LNXSYBUS:01 LNXPWRBN:00
+[    1.161821] mb: add_host_bridge_dport() <- bus_for_each_dev(): ctx.chbcr b80400000
+[    1.161829] mb: add_dport() <- add_host_bridge_dport(): add dport ACPI0016:00 to uport ACPI0017:00
+[    1.161840] mb: add_host_bridge_dport() <- bus_for_each_dev(): ctx.chbcr b80410000
+[    1.161847] mb: add_dport() <- add_host_bridge_dport(): add dport ACPI0016:01 to uport ACPI0017:00
+[    1.161853] mb: res.name CXL mem res.start 0x0000000000000000 resource_size(res) 0
+[    1.161855] mb: res.name CXL mem res.start 0x0000000000000000 resource_size(res) 0
+[    1.161873] mb: devm_cxl_add_port() <- add_host_bridge_uport(): host device ACPI0017:00: add cxl port device port1:  to ACPI0016:00
+[    1.161892] mb: devm_cxl_add_port() <- add_host_bridge_uport(): host device ACPI0017:00: add cxl port device port2:  to ACPI0016:01
+[    1.165173] mb: add_dport() <- match_add_dports(): add dport 0000:bf:00.0 to uport ACPI0016:00
+[    1.165765] mb: add_dport() <- match_add_dports(): add dport 0000:bf:01.0 to uport ACPI0016:00
+[    1.187960] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port1
+[    1.188336] mb: devm_cxl_add_port() <- devm_cxl_add_endpoint(): host device port1: add cxl port device endpoint3:  to 0000:bf:00.0
+[    1.189403] mb: add_dport() <- match_add_dports(): add dport 0000:35:00.0 to uport ACPI0016:01
+[    1.191175] mb: add_dport() <- match_add_dports(): add dport 0000:35:01.0 to uport ACPI0016:01
+[    1.211895] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port endpoint3
+[    1.213836] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port2
+```
+
+# Details
 
 [[SW responsibilites]]  
 
-## References
+# References
 
 [1] [cxl slides](pdfs/LPC-CXL.pdf)  
 [2] cxl-cli is part of ndctl https://docs.pmem.io/ndctl-user-guide/  
