@@ -1,4 +1,4 @@
-## Intro
+# Intro
 
 Heavily inspired from slides by Ben Widawsky \[1\].
 
@@ -10,7 +10,7 @@ run_qemu: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/run_qemu.git`, branch:
 
 Note, branches `cxl_6` for cxl linux kernel and run_qemu are our modifcations to bring it all up and running. To date we haven't made any changes to qemu, so that you should stay on master branch.
 
-## Demo
+# Demo
 
 Go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH` [2]. You shoud see:
 ```
@@ -39,11 +39,15 @@ root@localhost:~# cxl list -M
 ]                                                                     
 ```
 
-## CXL port topology
+# CXL port topology
+
+## Sample decode topology (from 
 
 The purpose of it is to have a HDM (Host-Device-Memory) decoders set that allows the consecutive memory of the Host to be mapped to different CXL devices at a uniform interval. To illustrate it see the Figure below. The topology is to decode the HPA (Host-Processor-Address) range from 16 thr 20TB. It comprises of 2x switches and 4x memory devices behind each CXL switch (=8x devices all together). The root complex splits the range into half, each switch splits each half into 4. To each device it apears so as the range is 8 ways interleaved at 1K. For instance the leftmost CXL Device receives 1KB ranges starting with HPAs 16TB, 16TB+8KB, 16TB+16KB, …, 20TB-8KB. **Note though it is illustration purposes and not the topology the qemu emulates!**
 
 [[pdfs/hdm1.png|align=center]]
+
+## Topology emulated in qemu
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
@@ -165,3 +169,4 @@ root@localhost:~# tree /sys/bus/cxl/devices/root0                     
 [1] [cxl slides](pdfs/LPC-CXL.pdf)  
 [2] cxl is part of https://docs.pmem.io/ndctl-user-guide/  
 [3] libnvdimm - kernel / libndctl - userspace helper library  
+[4] Compute Express Link (CXL) Specification October 2020 Revision 2.0
