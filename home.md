@@ -179,7 +179,7 @@ root@localhost:~# tree /sys/bus/cxl/devices/root0                     
 The processors of adding decoders to the ports around the qemu is shown below:
 
 ```
-root@localhost:~# dmesg|grep mb:|grep devm_cxl_enumerate_decoders
+root@localhost:~# dmesg|grep devm_cxl_enumerate_decoders
 [    1.187960] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port1
 [    1.211895] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port endpoint3
 [    1.213836] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port2
