@@ -15,7 +15,7 @@ Taken from Ben Widawsky \[1\]
 
 Implements PCI exclusive functionality for a cxl device. In detail:
 - probes like a typical PCI device `{ PCI_DEVICE_CLASS((PCI_CLASS_MEMORY_CXL << 8 | CXL_MEMORY_PROGIF), ~0)}`
-- create the memX device and register on the CXL bus
+- creates the memX device and registers on the CXL bus
   - cxl_mem can’t run until cxl_pci is done
 - registers a CXL mailbox with cxl_core
 
