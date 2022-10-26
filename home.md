@@ -30,7 +30,7 @@ CONFIG_CXL_REGION=y
 
 ## Demo running
 
-Upon bootking Linux go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH` [2]. You shoud see:
+Upon booting Linux go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH` [2]. You shoud see:
 ```
 root@localhost:~# cxl list -M        
 [                                    
