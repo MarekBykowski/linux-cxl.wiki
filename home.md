@@ -49,6 +49,11 @@ The purpose of it is to have a HDM (Host-Device-Memory) decoders set that allows
 
 ## Topology emulated in qemu
 
+The topology emulated in qemu is as follows:
+
+[[pdfs/qemu_cxl_topology.png|align-center]]
+
+
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
 As-per topology prtinted out down the read the roles of the devices are:  
