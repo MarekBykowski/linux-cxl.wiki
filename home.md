@@ -5,12 +5,12 @@ Heavily inspired from slides by Ben Widawsky \[1\].
 CXL is available in qemu, and linux kernel. There is also a tool, run_qemu, automating building it all and running on qemu.
 
 origin:
-linux cxl: https://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git, tag: `cxl-for-6.0`
-qemu: https://gitlab.com/bwidawsk/qemu.git, branch: master
-https://github.com/pmem/run_qemu.git, branch master  
+linux cxl: `https://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git`, tag: `cxl-for-6.0`  
+qemu: `https://gitlab.com/bwidawsk/qemu.git`, branch: `master`  
+run_qemu: https://github.com/pmem/run_qemu.git, branch: `master`  
 
 my forks:
-linux cxl: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/linux-cxl.git`, branch `cxl_6` based on tag `cxl-for-6.0` from origin, so not the latest
+linux cxl: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/linux-cxl.git`, branch: `cxl_6` based on tag `cxl-for-6.0` from origin, so not the latest
 qemu: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/qemu.git`, branch `master`, based on master from origin, so the latest
 run_qemu: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/run_qemu.git`, branch: `cxl_6`, based on main from origin, the latest
 
