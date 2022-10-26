@@ -63,7 +63,7 @@ root@localhost:~# lspci -tv
 
 ## CXL port topology
 
-The decode structure is a descendent of the cxl port.
+The decode structure is a descendent of the cxl port, so that let's start off it.
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
