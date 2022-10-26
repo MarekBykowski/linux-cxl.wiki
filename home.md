@@ -61,7 +61,7 @@ root@localhost:~# lspci -tv
  |           \-01.0-[37]----00.0  Intel Corporation Device 0d93      
 ```
 
-# CXL port topology
+## CXL port topology
 
 the decode structe is a descendent of the cxl port.
 
