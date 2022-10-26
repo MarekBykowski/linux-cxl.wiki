@@ -72,11 +72,12 @@ CXL DVSEC pointing to component registers with the HDM decoder capability.
 As-per cxl port topology listed out down the read the roles of the devices are:  
 - platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implements a cxl_port device (in short port) `root0`
   - `root0`: uport is ACPI0017, dports are ACPI0016:00 and ACPI0016:01
-- CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement each `port1` and `port2` respectively
+- CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement `port1` and `port2` respectively
   - port1: uport is ACPI0016:00, dports are 0000:bf:00.0 and 0000:bf:01.0 respectively
   - port2: uport is ACPI0016:01, dports are 0000:35:00.0 and 0000:35:01.0 respectively
-- cxl_mem devices, mem3 and and mem4 implemen each `endpoint3` and and `endpoint4`
+- cxl_mem devices, mem3 and and mem4 implement `endpoint3` and and `endpoint4`
   - endpoint3: uport is mem3, there is no dport, we reached the bottom
+  - endpoint4: uport is mem1, -//-
 - _note_, for a reason it misses endpoints 1 and 2 that should uport to ACPI0016:01  
 
 Once we have the ports registered we can enumerate the decoders for the ports. How Linux does it around qemu is shown below:
