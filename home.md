@@ -75,7 +75,16 @@ As-per cxl port topology listed out down the read the roles of the devices are:
   - port2: uport is ACPI0016:01, dports are 0000:35:00.0 and 0000:35:01.0 respectively
 - cxl_mem devices, mem3 and and mem4 implemen each `endpoint3` and and `endpoint4`
   - endpoint3: uport is mem3, there is no dport, we reached the bottom
-- _note_, for a reason it misses endpoints 1 and 2 that should uport to ACPI0016:01
+- _note_, for a reason it misses endpoints 1 and 2 that should uport to ACPI0016:01  
+
+Once we have the ports registered we can enumerate the decoders for the ports. How Linux does it around qemu is shown below:
+```
+root@localhost:~# dmesg|grep devm_cxl_enumerate_decoders
+[    1.187960] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port1
+[    1.211895] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port endpoint3
+[    1.213836] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port2
+```
+
 ```
 root@localhost:~# tree /sys/bus/cxl/devices/root0                                                    
 /sys/bus/cxl/devices/root0                                                                           
@@ -174,15 +183,6 @@ root@localhost:~# tree /sys/bus/cxl/devices/root0                     
 ├── subsystem -> ../../../../bus/cxl                                                                 
 ├── uevent                                                                                           
 └── uport -> ../../ACPI0017:00 
-```
-
-The processors of adding decoders to the ports around the qemu is shown below:
-
-```
-root@localhost:~# dmesg|grep devm_cxl_enumerate_decoders
-[    1.187960] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port1
-[    1.211895] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port endpoint3
-[    1.213836] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port2
 ```
 
 ## Details
