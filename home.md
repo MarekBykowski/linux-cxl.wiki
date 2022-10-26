@@ -63,7 +63,7 @@ root@localhost:~# lspci -tv
 
 ## CXL port topology
 
-the decode structe is a descendent of the cxl port.
+The decode structure is a descendent of the cxl port.
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
@@ -174,6 +174,15 @@ root@localhost:~# tree /sys/bus/cxl/devices/root0                     
 ├── subsystem -> ../../../../bus/cxl                                                                 
 ├── uevent                                                                                           
 └── uport -> ../../ACPI0017:00 
+```
+
+The processors of adding decoders to the ports around the qemu is shown below:
+
+```
+root@localhost:~# dmesg|grep mb:|grep devm_cxl_enumerate_decoders
+[    1.187960] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port1
+[    1.211895] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port endpoint3
+[    1.213836] mb: devm_cxl_enumerate_decoders() <- cxl_port_probe(): success adding decoder to port port2
 ```
 
 ## Details
