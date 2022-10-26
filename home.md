@@ -39,7 +39,7 @@ root@localhost:~# cxl list -M
 ]                                                                     
 ```
 
-# CXL bus: Theory od operation
+# CXL bus: Theory of operation
 
 ## Sample decode topology (excerpted from [4]). What is it all about?
 
