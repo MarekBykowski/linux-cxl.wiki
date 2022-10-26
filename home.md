@@ -63,7 +63,7 @@ root@localhost:~# lspci -tv
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
-As-per topology prtinted out down the read the roles of the devices are:  
+As-per cxl port topology listed out down the read the roles of the devices are:  
 - platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implements a cxl_port device (in short port) `root0`
   - `root0`: uport is ACPI0017, dports are ACPI0016:00 and ACPI0016:01
 - CXL Host Bridge, ACPI0016, two instances, ACPI0016:00, and ACPI0016:01, implement each `port1` and `port2` respectively
