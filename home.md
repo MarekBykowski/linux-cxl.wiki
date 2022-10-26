@@ -12,7 +12,25 @@ Note, branches `cxl_6` for cxl linux kernel and run_qemu are our modifcations to
 
 # Demo
 
-Go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH` [2]. You shoud see:
+## Linux config
+
+First we have to enable the CXL support in Linux:
+
+```
+bykowmar@ubuntu:~/repos/cxl$ grep -i cxl .config
+CONFIG_CXL_BUS=y
+CONFIG_CXL_PCI=y
+CONFIG_CXL_MEM_RAW_COMMANDS=y
+CONFIG_CXL_ACPI=y
+CONFIG_CXL_MEM=y
+CONFIG_CXL_PORT=y
+CONFIG_CXL_SUSPEND=y
+CONFIG_CXL_REGION=y
+```
+
+## Demo running
+
+Upon bootking Linux go to linux-cxl and `make cxl_defconfig`. That builds Linux kernel config with the CXL enabled. Go then to run_qemu cloned and run `run_qemu_with_cxl.sh`. Once system gets booted invoke `cxl list -MH` [2]. You shoud see:
 ```
 root@localhost:~# cxl list -M        
 [                                    
