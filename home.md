@@ -53,6 +53,13 @@ The topology emulated in qemu is as follows:
 
 [[pdfs/qemu_cxl_topology.png|align-center]]
 
+```
+root@localhost:~# lspci -tv                                          
+-+-[0000:bf]-+-00.0-[c0]----00.0  Intel Corporation Device 0d93      
+ |           \-01.0-[c1]----00.0  Intel Corporation Device 0d93      
+ +-[0000:35]-+-00.0-[36]----00.0  Intel Corporation Device 0d93      
+ |           \-01.0-[37]----00.0  Intel Corporation Device 0d93      
+```
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
