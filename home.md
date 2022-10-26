@@ -8,7 +8,7 @@ CXL is available in qemu, and linux kernel. There is also a tool, run_qemu, auto
 
 linux cxl: `https://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git`  
 qemu: `https://gitlab.com/bwidawsk/qemu.git`  
-run_qemu: https://github.com/pmem/run_qemu.git  
+run_qemu: `https://github.com/pmem/run_qemu.git`  
 
 ## My forks
 
