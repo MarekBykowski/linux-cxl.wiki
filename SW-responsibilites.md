@@ -14,9 +14,18 @@ Taken from Ben Widawsky \[1\]
 `drivers/cxl/pci.c`
 
 Implements PCI exclusive functionality for a cxl device. In detail:
-- Probed like a typical PCI device `{ PCI_DEVICE_CLASS((PCI_CLASS_MEMORY_CXL << 8 | CXL_MEMORY_PROGIF), ~0)}`
+- probes like a typical PCI device `{ PCI_DEVICE_CLASS((PCI_CLASS_MEMORY_CXL << 8 | CXL_MEMORY_PROGIF), ~0)}`
 - create the memX device and register on the CXL bus
-- Registers a CXL mailbox with cxl_core
+  - cxl_mem can’t run until cxl_pci is done
+- registers a CXL mailbox with cxl_core
+
+# cxl_mem
+
+`drivers/cxl/mem.c`
+
+- mem device gets added by cxl_pci and this drivers binds to
+- connects a device enumerated with cxl_pci to CXL.mem, namely devm_cxl_enumerate_ports() in which it scans for and add all cxl_ports in this device's ancestry. Repeat until no more ports are added. Abort if a port add attempt fails
+- cxl_mem driver adds the device it is bound to as a CXL endpoint-port for use in higher level operations
 
 # Figures from Ben
 
