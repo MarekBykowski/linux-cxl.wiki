@@ -194,6 +194,6 @@ root@localhost:~# tree /sys/bus/cxl/devices/root0                     
 ## References
 
 [1] [cxl slides](pdfs/LPC-CXL.pdf)  
-[2] cxl is part of https://docs.pmem.io/ndctl-user-guide/  
+[2] cxl-cli is part of ndctl https://docs.pmem.io/ndctl-user-guide/  
 [3] libnvdimm - kernel / libndctl - userspace helper library  
 [4] Compute Express Link (CXL) Specification October 2020 Revision 2.0
