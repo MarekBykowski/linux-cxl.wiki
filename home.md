@@ -2,9 +2,7 @@
 
 Heavily inspired from slides by Ben Widawsky \[1\].
 
-CXL is available in <details><summary>Click to expand</summary>
-zxzxzxzxzxzx
-</details>qemu, and linux kernel. There is also a tool, run_qemu, automating building it all and running on qemu.
+CXL is available in qemu, and linux kernel. There is also a tool, run_qemu, automating building it all and running on qemu.
 
 cxl linux kernel: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/linux-cxl.git`, branch `cxl_6`  
 qemu: `git@gitlab.shared.pub.tds.tieto.com:ARMCompDev/qemu.git`, branch `master`  
