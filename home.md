@@ -39,9 +39,9 @@ root@localhost:~# cxl list -M
 ]                                                                     
 ```
 
-# CXL port topology
+# CXL bus: Theory od operation
 
-## Sample decode topology (excerpted from [4])
+## Sample decode topology (excerpted from [4]). What is it all about?
 
 The purpose of it is to have a HDM (Host-Device-Memory) decoders set that allows the consecutive memory of the Host to be mapped to different CXL devices at a uniform interval. To illustrate it see the Figure below. The topology is to decode the HPA (Host-Processor-Address) range from 16 thr 20TB. It comprises of 2x switches and 4x memory devices behind each CXL switch (=8x devices all together). The root complex splits the range into half, each switch splits each half into 4. To each device it apears so as the range is 8 ways interleaved at 1K. For instance the leftmost CXL Device receives 1KB ranges starting with HPAs 16TB, 16TB+8KB, 16TB+16KB, …, 20TB-8KB. **Note though it is illustration purposes and not the topology the qemu emulates!**
 
@@ -60,6 +60,10 @@ root@localhost:~# lspci -tv
  +-[0000:35]-+-00.0-[36]----00.0  Intel Corporation Device 0d93      
  |           \-01.0-[37]----00.0  Intel Corporation Device 0d93      
 ```
+
+# CXL port topology
+
+the decode structe is a descendent of the cxl port.
 
 struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are CXL DVSEC pointing to component registers with the HDM decoder capability.
 
