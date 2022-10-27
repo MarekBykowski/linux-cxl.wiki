@@ -91,9 +91,7 @@ root@localhost:~# lspci -tv
 
 The decode structure is a descendent of the cxl port, so that let's start off it.
 
-struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are are the devices the decoder decodes the address ranges to.
-
-CXL DVSEC pointing to component registers with the HDM decoder capability.
+struct cxl_port is a logical collection of one `uport` and one or more `dports`. `uport` are devices that implement the decoder, whereas `dports` are the ones the decoder decodes the address ranges to.
 
 As-per cxl port topology listed out down the read the roles of the devices are:  
 - platform firmware device, CXL Early Discovery Table (CEDT) ACPI0017, implements a cxl_port device (in short port) `root0`
