@@ -1,8 +1,4 @@
-qemu arg
-```
--serial pipe:/tmp/guest
-```
-Take an output from the guest
+With qemu arg `-serial pipe:/tmp/guest`take an output from the guest
 ```
 cat /tmp/guest.out
 ```
